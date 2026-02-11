@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayanle | Data Scientist Portfolio</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons (CDN) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --primary: #4b0082;
+            --secondary: #ffcc00;
+            --dark: #1a1a2e;
+            --light: #f4f4f9;
+            --text: #333;
+            --white: #ffffff;
+            --accent-ai: #8a2be2;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* Navigation */
+        header {
+            background: var(--primary);
+            color: var(--white);
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--secondary);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, var(--primary) 0%, #2a004d 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content h1 span {
+            color: var(--secondary);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+        }
+
+        .btn {
+            background: var(--secondary);
+            color: var(--dark);
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s transform;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 204, 0, 0.4);
+        }
+
+        .btn-ai {
+            background: linear-gradient(to right, var(--accent-ai), #4b0082);
+            color: white;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        /* Sections General */
+        section {
+            padding: 100px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 4px;
+            background: var(--secondary);
+            margin: 10px auto;
+        }
+
+        /* Skills Section */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            text-align: center;
+        }
+
+        .skill-card {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            border-bottom: 4px solid var(--secondary);
+        }
+
+        .skill-card i {
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        /* Projects Section */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: scale(1.02);
+        }
+
+        .project-img {
+            width: 100%;
+            height: 200px;
+            background-color: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #666;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .project-info {
+            padding: 20px;
+        }
+
+        .tag-container {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: #eee;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .project-links {
+            margin-top: 15px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .project-links a {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Contact Form */
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+        }
+
+        /* Floating AI Chatbot */
+        #ai-chatbot-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--accent-ai);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(138, 43, 226, 0.4);
+            z-index: 2000;
+            transition: 0.3s;
+        }
+
+        #ai-chatbot-btn:hover {
+            transform: scale(1.1);
+        }
+
+        #ai-chatbot-window {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 350px;
+            height: 450px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            z-index: 2000;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid #ddd;
+        }
+
+        .chatbot-header {
+            background: var(--accent-ai);
+            color: white;
+            padding: 15px;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            background: #f9f9f9;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .message {
+            padding: 8px 12px;
+            border-radius: 12px;
+            max-width: 85%;
+            font-size: 0.9rem;
+        }
+
+        .message.bot {
+            background: #e9ecef;
+            align-self: flex-start;
+        }
+
+        .message.user {
+            background: var(--accent-ai);
+            color: white;
+            align-self: flex-end;
+        }
+
+        .chatbot-input {
+            padding: 15px;
+            display: flex;
+            gap: 10px;
+            border-top: 1px solid #eee;
+        }
+
+        .chatbot-input input {
+            flex: 1;
+            border: 1px solid #ddd;
+            padding: 8px 12px;
+            border-radius: 20px;
+            outline: none;
+        }
+
+        .chatbot-input button {
+            background: var(--accent-ai);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        /* AI Result Area */
+        .ai-result-box {
+            background: #f0f7ff;
+            border-left: 4px solid var(--accent-ai);
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.95rem;
+            display: none;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: var(--white);
+            padding: 50px 5%;
+            text-align: center;
+        }
+
+        .social-links {
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .social-links a {
+            color: var(--white);
+            transition: 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--secondary);
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            #ai-chatbot-window {
+                width: calc(100vw - 40px);
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">My personal portfolio</div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- AI Chatbot Toggle -->
+    <div id="ai-chatbot-btn">
+        <i data-lucide="sparkles"></i>
+    </div>
+
+    <!-- AI Chatbot Window -->
+    <div id="ai-chatbot-window">
+        <div class="chatbot-header">
+            <span>✨ AI Career Assistant</span>
+            <i data-lucide="x" style="cursor: pointer;" onclick="toggleChat()"></i>
+        </div>
+        <div class="chatbot-messages" id="chat-messages">
+            <div class="message bot">Hi there! I'm Ayanle's AI agent. Ask me anything about his projects, skills, or
+                data science journey!</div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chat-input" placeholder="Ask a question...">
+            <button onclick="sendMessage()"><i data-lucide="send"></i></button>
+        </div>
+    </div>
+
+    <!-- Home -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Hi, I'm <span>Ayanle</span></h1>
+            <p>Data Scientist | Machine Learning Enthusiast | AI Researcher</p>
+            <p>Turning complex data into actionable insights and intelligent solutions.</p>
+            <div style="display: flex; gap: 15px; justify-content: center;">
+                <a href="#projects" class="btn">View My Work</a>
+                <a href="#" class="btn"
+                    style="background: transparent; border: 2px solid var(--secondary); color: var(--secondary);">Download
+                    CV</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+        <h2 class="section-title">Who I Am</h2>
+        <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+            <p style="font-size: 1.1rem; margin-bottom: 20px;">
+                I am a Data Science student passionate about the intersection of mathematics, technology, and social
+                impact.
+                My journey involves building predictive models, exploring AI ethics, and creating data visualizations
+                that tell a story.
+            </p>
+            <p>
+                Currently focusing on real-world applications like <strong>customer churn prediction</strong> and
+                <strong>algorithmic auditing</strong>. I believe that ethical AI is the future of sustainable
+                technology.
+            </p>
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" style="background: #eef2f7;">
+        <h2 class="section-title">Technical Toolkit</h2>
+        <div class="skills-container">
+            <div class="skill-card">
+                <i data-lucide="code-2" size="32"></i>
+                <h3>Python</h3>
+            </div>
+            <div class="skill-card">
+                <i data-lucide="database" size="32"></i>
+                <h3>SQL</h3>
+            </div>
+            <div class="skill-card">
+                <i data-lucide="bar-chart-3" size="32"></i>
+                <h3>Visualization</h3>
+            </div>
+            <div class="skill-card">
+                <i data-lucide="cpu" size="32"></i>
+                <h3>ML Frameworks</h3>
+            </div>
+            <div class="skill-card">
+                <i data-lucide="terminal" size="32"></i>
+                <h3>Statistics</h3>
+            </div>
+            <div class="skill-card">
+                <i data-lucide="git-branch" size="32"></i>
+                <h3>Git/GitHub</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+        <h2 class="section-title">Featured Projects</h2>
+        <div class="project-grid">
+            <div class="project-card">
+                <div class="project-img"><span style="font-size: 3rem;">🤖</span></div>
+                <div class="project-info">
+                    <div class="tag-container"><span class="tag">Python</span><span class="tag">Scikit-learn</span>
+                    </div>
+                    <h3>Customer Churn Model</h3>
+                    <p>Predictive model for analyzing customer behavior and identifying high-risk churn groups.</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-img"><span style="font-size: 3rem;">📊</span></div>
+                <div class="project-info">
+                    <div class="tag-container"><span class="tag">Flask</span><span class="tag">Plotly</span></div>
+                    <h3>Real-time Visualization</h3>
+                    <p>Interactive dashboard built to visualize streaming data insights with real-time updates.</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-img"><span style="font-size: 3rem;">⚖️</span></div>
+                <div class="project-info">
+                    <div class="tag-container"><span class="tag">AI Ethics</span><span class="tag">Research</span></div>
+                    <h3>Algorithmic Auditing</h3>
+                    <p>A study exploring ethical AI frameworks and techniques for auditing black-box models.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Project Brainstormer -->
+        <div style="margin-top: 50px; text-align: center;">
+            <h3>Need a specific project idea?</h3>
+            <p>Let AI suggest a project based on Ayanle's skills</p>
+            <button class="btn btn-ai" id="brainstorm-btn" style="margin-top: 15px;">
+                ✨ Brainstorm Project Idea
+            </button>
+            <div id="brainstorm-result" class="ai-result-box"
+                style="max-width: 600px; margin: 20px auto; text-align: left;"></div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" style="background: #eef2f7;">
+        <h2 class="section-title">Get In Touch</h2>
+        <div class="contact-container">
+            <form id="contact-form">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" id="contact-name" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="contact-email" placeholder="Your Email" required>
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea id="contact-message" rows="5" placeholder="Your message here..." required></textarea>
+                </div>
+                <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+                    <button type="submit" class="btn" style="flex: 2; border: none; cursor: pointer;">Send
+                        Message</button>
+                    <button type="button" id="polish-btn" class="btn btn-ai" style="flex: 1;">
+                        ✨ Polish Message
+                    </button>
+                </div>
+                <div id="polish-result" class="ai-result-box"></div>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="social-links">
+            <a href="https://github.com/Ayanle-suleiman"><i data-lucide="github"></i></a>
+            <a href="#"><i data-lucide="linkedin"></i></a>
+            <a href="#"><i data-lucide="twitter"></i></a>
+        </div>
+        <p>&copy; 2025 Ayanle | Data Scientist Portfolio</p>
+    </footer>
+
+    <script>
+        const apiKey = "";
+
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // --- GEMINI API HELPER ---
+        async function callGemini(prompt, systemInstruction = "") {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                systemInstruction: systemInstruction ? { parts: [{ text: systemInstruction }] } : undefined
+            };
+
+            for (let i = 0; i < 5; i++) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!response.ok) throw new Error(`HTTP error! status: ${response.ok}`);
+                    const data = await response.json();
+                    return data.candidates?.[0]?.content?.parts?.[0]?.text || "No response generated.";
+                } catch (e) {
+                    const delay = Math.pow(2, i) * 1000;
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                }
+            }
+            return "Sorry, I'm having trouble connecting to my AI brain right now.";
+        }
+
+        // --- CHATBOT LOGIC ---
+        const chatbotBtn = document.getElementById('ai-chatbot-btn');
+        const chatbotWindow = document.getElementById('ai-chatbot-window');
+        const chatMessages = document.getElementById('chat-messages');
+        const chatInput = document.getElementById('chat-input');
+
+        function toggleChat() {
+            chatbotWindow.style.display = chatbotWindow.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        chatbotBtn.onclick = toggleChat;
+
+        async function sendMessage() {
+            const text = chatInput.value.trim();
+            if (!text) return;
+
+            // Add user message
+            const userDiv = document.createElement('div');
+            userDiv.className = 'message user';
+            userDiv.innerText = text;
+            chatMessages.appendChild(userDiv);
+            chatInput.value = '';
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            // Add loading indicator
+            const loadingDiv = document.createElement('div');
+            loadingDiv.className = 'message bot';
+            loadingDiv.innerText = 'Thinking...';
+            chatMessages.appendChild(loadingDiv);
+
+            const systemPrompt = "You are an AI career agent for Ayanle, a Data Scientist. " +
+                "His bio: Data Science student passionate about math, tech, and social impact. " +
+                "Expertise: Python, SQL, ML (Scikit-learn, TensorFlow), Data Viz (Flask, Plotly), AI Ethics. " +
+                "Projects: Churn prediction, real-time dashboards, algorithmic auditing. " +
+                "Answer questions about him professionally and enthusiastically. If asked for contact details, point to the contact form.";
+
+            const aiResponse = await callGemini(text, systemPrompt);
+            loadingDiv.innerText = aiResponse;
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        chatInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') sendMessage(); });
+
+        // --- BRAINSTORMER LOGIC ---
+        const brainstormBtn = document.getElementById('brainstorm-btn');
+        const brainstormResult = document.getElementById('brainstorm-result');
+
+        brainstormBtn.onclick = async () => {
+            brainstormResult.style.display = 'block';
+            brainstormResult.innerText = '✨ Generating a unique project idea...';
+
+            const prompt = "Suggest one unique and complex Data Science project idea for Ayanle's portfolio. " +
+                "His current skills: Python, SQL, ML, AI Ethics. " +
+                "Format the response with: Title, Problem Statement, and Suggested Tech Stack.";
+
+            const response = await callGemini(prompt);
+            brainstormResult.innerText = response;
+        };
+
+        // --- POLISH LOGIC ---
+        const polishBtn = document.getElementById('polish-btn');
+        const polishResult = document.getElementById('polish-result');
+        const messageArea = document.getElementById('contact-message');
+
+        polishBtn.onclick = async () => {
+            const currentMsg = messageArea.value.trim();
+            if (!currentMsg) {
+                alert("Please write something first!");
+                return;
+            }
+
+            polishResult.style.display = 'block';
+            polishResult.innerText = '✨ Polishing your message to sound more professional...';
+
+            const prompt = `Rewrite this message for a data scientist named Ayanle to be more professional and clear: "${currentMsg}"`;
+            const polished = await callGemini(prompt);
+
+            polishResult.innerHTML = `<strong>Polished Suggestion:</strong><br>${polished}<br><br>` +
+                `<button class="btn" style="padding: 5px 15px; font-size: 0.8rem;" onclick="applyPolish(\`${polished.replace(/`/g, '\\`')}\`)">Use this</button>`;
+        };
+
+        window.applyPolish = (text) => {
+            messageArea.value = text;
+            polishResult.style.display = 'none';
+        };
+
+        // Original Form Submission
+        document.getElementById('contact-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const msgBox = document.createElement('div');
+            msgBox.style.padding = '20px';
+            msgBox.style.marginTop = '20px';
+            msgBox.style.background = '#d4edda';
+            msgBox.style.color = '#155724';
+            msgBox.style.borderRadius = '8px';
+            msgBox.innerText = 'Thank you for your message! (Note: This is a demo form)';
+            this.appendChild(msgBox);
+            this.reset();
+            polishResult.style.display = 'none';
+        });
+    </script>
+</body>
+
+</html>
